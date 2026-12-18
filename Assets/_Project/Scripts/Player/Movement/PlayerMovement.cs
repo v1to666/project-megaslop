@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private Camera _camera;
 
-    private float _movementSpeed = 3f;
+    private float _movementSpeed = 5f;
     private float _jumpForce = 10f;
 
     private InputAction _moveAction;
@@ -17,7 +17,6 @@ public class PlayerMovement : MonoBehaviour
     private float _turnSmoothTime = 0.1f;
     private float _turnSmoothVelocity;
 
-    private Vector2 _inputVector;
     private Vector3 _currentVelocity;
 
     private void Awake()
@@ -38,20 +37,19 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move()
     {
-        _inputVector = _moveAction.ReadValue<Vector2>();
+        Vector2 inputVector = _moveAction.ReadValue<Vector2>();
+        Vector3 targetVelocity = Vector3.zero;
 
-        if (_inputVector.magnitude < 0.001f)
+        if (inputVector.magnitude > 0.01f)
         {
-            return;
+            float targetAngle = Mathf.Atan2(inputVector.x, inputVector.y) * Mathf.Rad2Deg + _camera.transform.rotation.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref _turnSmoothVelocity, _turnSmoothTime);
+
+            _characterController.transform.rotation = Quaternion.Euler(0f, angle, 0f);
+
+            Vector3 targetDirection = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            targetVelocity = targetDirection * _movementSpeed;
         }
-
-        float targetAngle = Mathf.Atan2(_inputVector.x, _inputVector.y) * Mathf.Rad2Deg + _camera.transform.rotation.eulerAngles.y;
-        float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref _turnSmoothVelocity, _turnSmoothTime);
-
-        _characterController.transform.rotation = Quaternion.Euler(0f, angle, 0f);
-
-        Vector3 targetDirection = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-        Vector3 targetVelocity = targetDirection * _movementSpeed;
 
         _currentVelocity = Vector3.MoveTowards(_currentVelocity, targetVelocity, _acceleration * Time.deltaTime);
         _characterController.Move(_currentVelocity * Time.deltaTime);
