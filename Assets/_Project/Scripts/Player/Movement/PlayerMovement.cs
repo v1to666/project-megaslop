@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private CharacterController _characterController;
-    [SerializeField] private PlayerCamera _camera;
+    [SerializeField] private Transform _camera;
 
     private float _movementSpeed = 10f;
     private float _jumpForce = 10f;
