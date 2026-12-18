@@ -2429,7 +2429,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 75265c156e99ec64290cbf6b93da1f43, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 75265c156e99ec64290cbf6b93da1f43, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2531,6 +2531,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2105044326}
   - component: {fileID: 2105044327}
+  - component: {fileID: 2105044328}
   m_Layer: 0
   m_Name: Movement
   m_TagString: Untagged
@@ -2566,7 +2567,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   _characterController: {fileID: 453638445}
-  _camera: {fileID: 877004821}
+  _camera: {fileID: 937273528}
+--- !u!114 &2105044328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105044325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fad3ed182c0efad44a9eca4a529c7308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerView
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
