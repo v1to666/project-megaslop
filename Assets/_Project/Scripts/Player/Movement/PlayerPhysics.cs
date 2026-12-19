@@ -9,8 +9,8 @@ public class PlayerPhysics : MonoBehaviour
 
     private InputAction _jumpAction;
 
-    private float _gravity = -10;
-    private float _jumpHeight = 5;
+    private float _gravity = -20;
+    private float _jumpHeight = 4;
 
     private float _verticalVelocity;
     private bool _isGrounded;
